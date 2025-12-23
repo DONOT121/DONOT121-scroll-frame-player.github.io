@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Scroll Frame Player</title>
+  <style>
+    body {
+      margin: 0;
+      padding: 0;
+      overflow-x: hidden;
+    }
+
+    #frame-container {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100vw;
+      height: 100vh;
+      background: #000;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      z-index: 1000;
+    }
+
+    #frame {
+      max-width: 100vw;
+      max-height: 100vh;
+      object-fit: contain;
+    }
+
+    #frame-counter {
+      position: fixed;
+      bottom: 20px;   
+      left: 20px;      
+      color: #ffffff;  
+      font-size: 24px; 
+      font-weight: bold; 
+      background: rgba(0, 0, 0, 0.7); 
+      padding: 8px 16px; 
+      border-radius: 4px; 
+      z-index: 1001; 
+      user-select: none; 
+    }
+
+  </style>
+</head>
+<body>
+
+<div id="frame-container">
+  <img id="frame" src="frames/frame_000000.png" alt="Frame">
+</div>
+
+<div id="frame-counter">000000</div>
+
+<script>
+  const TOTAL_FRAMES = 625;        // 实际帧数
+  const START_FRAME = 0;         // 起始帧编号
+  const FRAME_DIGITS = 6;        // 帧文件名数字位数
+  const SCROLL_HEIGHT_PER_FRAME = 50; // 每帧对应滚动像素
+
+  const img = document.getElementById('frame');
+  const frameCounter = document.getElementById('frame-counter');
+  const totalScrollHeight = TOTAL_FRAMES * SCROLL_HEIGHT_PER_FRAME;
+  document.body.style.height = totalScrollHeight + 'px';
+
+  let lastFrameIndex = -1;
+
+  window.addEventListener('scroll', () => {
+    const scrollTop = window.pageYOffset || document.documentElement.scrollTop;
+    const frameIndex = Math.floor(scrollTop / SCROLL_HEIGHT_PER_FRAME);
+
+    const clampedIndex = Math.max(START_FRAME, Math.min(frameIndex, TOTAL_FRAMES - 1));
+
+    if (clampedIndex === lastFrameIndex) return;
+    lastFrameIndex = clampedIndex;
+    const paddedIndex = String(clampedIndex).padStart(FRAME_DIGITS, '0');
+    const src = `frames/frame_${paddedIndex}.png`;
+
+    img.src = src;
+    frameCounter.textContent = paddedIndex;
+  });
+
+  const preloadImg = new Image();
+  preloadImg.src = 'frames/frame_000000.png';
+</script>
+
+</body>
+</html>
