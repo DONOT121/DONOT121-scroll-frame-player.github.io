@@ -49,7 +49,7 @@
 <body>
 
 <div id="frame-container">
-  <img id="frame" src="frames/frame_000000.png" alt="Frame">
+  <img id="frame" src="frames/frame_000000.jpg" alt="Frame">
 </div>
 
 <div id="frame-counter">000000</div>
@@ -76,14 +76,14 @@
     if (clampedIndex === lastFrameIndex) return;
     lastFrameIndex = clampedIndex;
     const paddedIndex = String(clampedIndex).padStart(FRAME_DIGITS, '0');
-    const src = `frames/frame_${paddedIndex}.png`;
+    const src = `frames/frame_${paddedIndex}.jpg`;
 
     img.src = src;
     frameCounter.textContent = paddedIndex;
   });
 
   const preloadImg = new Image();
-  preloadImg.src = 'frames/frame_000000.png';
+  preloadImg.src = 'frames/frame_000000.jpg';
 </script>
 
 </body>
